@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+umask 077
+bin="${XDG_CACHE_HOME:-$HOME/.cache}/tbank-mobile/bin"
+mkdir -p "$bin"
+go build -o "$bin/tbank" ./cmd/tbank
+exec "$bin/tbank" "$@"
